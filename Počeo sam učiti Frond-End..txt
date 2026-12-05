@@ -1,0 +1,2 @@
+Počeo sam učiti Frond-End. 
+I već znam osnove rada s Git-om tj. Git Desktop-om. 
