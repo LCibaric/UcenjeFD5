@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Osnove HTML5 - Praktični primjeri</title>
+</head>
+<body>
+
+    <h1>Glavni naslov stranice (H1)</h1>
+    <p>Ovo je osnovni odlomak teksta. HTML koristi oznaku <strong>&lt;p&gt;</strong> za definiranje odlomaka, a unutar njih možemo koristiti i oznake poput <strong>&lt;strong&gt;</strong> za podebljani tekst ili <em>&lt;em&gt;</em> za kurziv.</p>
+
+    <hr>
+
+    <h2>1. Primjer: Liste (Popisi)</h2>
+    <p>U praksi se liste često koriste za navigacijske izbornike ili popise stavki:</p>
+    
+    <h3>Neuređena lista (točke):</h3>
+    <ul>
+        <li>HTML (Struktura)</li>
+        <li>CSS (Izgled)</li>
+        <li>JavaScript (Interaktivnost)</li>
+    </ul>
+
+    <h3>Uređena lista (brojevi):</h3>
+    <ol>
+        <li>Prvi korak: Planiranje sadržaja</li>
+        <li>Drugi korak: Pisanje HTML koda</li>
+        <li>Treći korak: Testiranje u pregledniku</li>
+    </ol>
+
+    <hr>
+
+    <h2>2. Primjer: Poveznice (Linkovi) i Slike</h2>
+    <p>Za povezivanje s drugim stranicama koristi se atribut <code>href</code> unutar oznake <code>&lt;a&gt;</code>: 
+       <a href="https://developer.mozilla.org" target="_blank">Posjeti MDN Web Docs</a>.
+    </p>
+
+    <p>Prikaz slika s obaveznim atributima <code>src</code> (putanja) i <code>alt</code> (opis za pristupačnost):</p>
+    <img src="https://via.placeholder.com/200x100" alt="Primjer zamjenske slike">
+
+    <hr>
+
+    <h2>3. Primjer: Tablica</h2>
+    <p>Tablice se koriste za prikaz strukturiranih podataka u redovima i stupcima:</p>
+    <table border="1">
+        <tr>
+            <th>Jezik</th>
+            <th>Kategorija</th>
+            <th>Težina</th>
+        </tr>
+        <tr>
+            <td>HTML</td>
+            <td>Struktura</td>
+            <td>Lako</td>
+        </tr>
+        <tr>
+            <td>CSS</td>
+            <td>Dizajn</td>
+            <td>Srednje</td>
+        </tr>
+    </table>
+
+    <hr>
+
+    <h2>4. Primjer: Obrazac (Forma)</h2>
+    <p>Forme se koriste za prikupljanje korisničkih podataka (npr. prijava ili kontakt):</p>
+    <form action="#" method="POST">
+        <label for="korisnicko_ime">Korisničko ime:</label><br>
+        <input type="text" id="korisnicko_ime" name="korisnicko_ime"><br><br>
+
+        <label for="lozinka">Lozinka:</label><br>
+        <input type="password" id="lozinka" name="lozinka"><br><br>
+
+        <input type="submit" value="Prijavi se">
+    </form>
+
+</body>
+</html>
