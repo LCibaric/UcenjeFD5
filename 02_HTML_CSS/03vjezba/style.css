@@ -1,0 +1,37 @@
+body{
+    background-color: antiquewhite;
+}
+
+.sredina{
+    text-align: center;
+    color: blue;
+}
+
+div#sadrzaj{
+    font-family: sans-serif;
+}
+
+#sadrzaj > p > b{
+    font-size: 2rem;
+}
+#sadrzaj >p>u{
+    color: red;
+}
+code{
+    font-weight: bold;
+    font-size: 1.7rem;
+}
+
+pre{
+    color: green;
+}
+/* Ovo je komentar i ne izvodi se */
+
+/* 
+
+Zadatak:
+Tekst
+4. najveći 
+neka bude crvena boja 
+
+*/

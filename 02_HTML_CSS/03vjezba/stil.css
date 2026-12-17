@@ -1,0 +1,41 @@
+
+       
+        body {
+            color: #263238;
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            background-color: #eaf3f5;
+            line-height: 1.6;
+        }
+
+        h1 {
+            color: #145a32;
+            text-align: center;
+            font-size: 36px;
+            text-shadow: 2px 2px 3px gray;
+        }
+
+        h2 {
+            color: #176b87;
+            text-decoration: underline;
+        }
+
+        p {
+            text-align: justify;
+            text-indent: 25px;
+        }
+
+        span {
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        a {
+            color: #145a32;
+            text-decoration: none;
+        }
+
+        .istaknuto {
+            background-color: #fff3cd;
+            font-style: italic;
+        }
