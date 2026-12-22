@@ -1,0 +1,567 @@
+
+
+/* === DIZAJNERSKI TOKENI (Božićna paleta boja) === */
+:root {
+    --bg-pine: #0f241c;
+    /* Tamnozelena / borova pozadina */
+    --bg-pine-light: #163328;
+    /* Svjetlija borova za kartice */
+    --bg-pine-hover: #1c4032;
+    /* Hover boja kartica */
+    --accent-crimson: #8b1e24;
+    /* Tamnocrveni blagdanski akcent */
+    --accent-crimson-light: #a8252d;
+    --accent-gold: #d4af37;
+    /* Zlatni akcent */
+    --accent-gold-light: #f3e5ab;
+    --text-cream: #f8f5ee;
+    /* Kremasto bijeli tekst */
+    --text-muted: #c2cbc7;
+    /* Prigušeni tekst */
+    --border-subtle: rgba(212, 175, 55, 0.25);
+    --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.35);
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* === RESET I OSNOVNI STILOVI === */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-pine);
+    background-image:
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(139, 30, 36, 0.12) 0%, transparent 45%);
+    color: var(--text-cream);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+h1,
+h2,
+h3,
+.serif {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 0.02em;
+}
+
+/* === CANVAS ZA SNIJEG (Preko cijelog ekrana) === */
+#snow-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    /* Omogućuje klikanje elemenata ispod */
+    z-index: 50;
+    transition: opacity 0.6s ease;
+}
+
+/* === GLAVNI CSS GRID KONTEJNER (grid-template-areas) === */
+.page-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "header"
+        "main"
+        "footer";
+    gap: 24px;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px;
+    position: relative;
+    z-index: 10;
+}
+
+/* === ZAGLAVLJE (HEADER) === */
+.site-header {
+    grid-area: header;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 20px;
+    background: rgba(22, 51, 40, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 18px 28px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-soft);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 1.8rem;
+    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.5));
+}
+
+.logo-area h1 {
+    font-size: 1.65rem;
+    color: var(--accent-gold);
+    font-weight: 700;
+}
+
+.main-nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: var(--text-cream);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 50px;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.main-nav a:hover {
+    background-color: rgba(212, 175, 55, 0.15);
+    border-color: var(--accent-gold);
+    color: var(--accent-gold-light);
+}
+
+/* === GLAVNI SADRŽAJ (BENTO CSS GRID) === */
+.bento-grid {
+    grid-area: main;
+    display: grid;
+    /* Responsive CSS Grid: 4 stupca na desktopu */
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: minmax(210px, auto);
+    gap: 24px;
+}
+
+/* Osnovni stil za sve Grid kartice */
+.card {
+    background: var(--bg-pine-light);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.6);
+    background: var(--bg-pine-hover);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+}
+
+.card-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    color: var(--accent-gold);
+    background: rgba(212, 175, 55, 0.12);
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    color: var(--text-cream);
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* === 1. HERO / ODBROJAVANJE (Span 2x2) === */
+.card-hero {
+    grid-column: span 2;
+    grid-row: span 2;
+    background: linear-gradient(145deg, var(--accent-crimson) 0%, #5c1216 100%);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 28px;
+}
+
+.card-hero:hover {
+    background: linear-gradient(145deg, var(--accent-crimson-light) 0%, #6b151a 100%);
+}
+
+.card-hero .card-badge {
+    align-self: center;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--accent-gold-light);
+    border-color: rgba(243, 229, 171, 0.3);
+}
+
+.card-hero h2 {
+    font-size: 2.3rem;
+    color: var(--accent-gold-light);
+    margin-bottom: 8px;
+}
+
+.card-hero .hero-subtitle {
+    color: rgba(248, 245, 238, 0.85);
+    max-width: 400px;
+    margin-bottom: 28px;
+}
+
+/* Grid za brojeve odbrojavanja */
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    width: 100%;
+    max-width: 460px;
+}
+
+.time-box {
+    background: rgba(15, 36, 28, 0.55);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: var(--radius-md);
+    padding: 16px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.time-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    line-height: 1.1;
+}
+
+.time-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-cream);
+    margin-top: 6px;
+}
+
+.christmas-arrived {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--accent-gold);
+    padding: 16px;
+    background: rgba(15, 36, 28, 0.6);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--accent-gold);
+}
+
+/* === 2. IDEJE ZA POKLONE (Span 2x1) === */
+.card-gifts {
+    grid-column: span 2;
+    grid-row: span 1;
+}
+
+.gift-display {
+    background: rgba(15, 36, 28, 0.6);
+    border-left: 4px solid var(--accent-gold);
+    padding: 16px 20px;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    margin: 16px 0;
+    font-size: 1.05rem;
+    color: var(--text-cream);
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    transition: opacity 0.25s ease;
+}
+
+/* Gumbi */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--accent-gold) 0%, #b59124 100%);
+    color: #0f241c;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+    filter: brightness(1.08);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--accent-gold);
+    border: 1px solid var(--accent-gold);
+    box-shadow: none;
+}
+
+.btn-outline:hover {
+    background: rgba(212, 175, 55, 0.15);
+    box-shadow: none;
+}
+
+/* === 3. RECEPT (Span 2x2 ili 2x1) === */
+.card-recipe {
+    grid-column: span 2;
+    grid-row: span 1;
+}
+
+.ingredients-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    list-style: none;
+    margin: 14px 0;
+}
+
+.ingredients-list li {
+    background: rgba(15, 36, 28, 0.5);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    color: var(--text-cream);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.ingredients-list li::before {
+    content: "✦";
+    color: var(--accent-gold);
+    font-size: 0.8rem;
+}
+
+/* === 4. ATMOSFERA / SNIJEG (Span 2x1) === */
+.card-atmosphere {
+    grid-column: span 2;
+    grid-row: span 1;
+    background: linear-gradient(135deg, #163328 0%, #0d1f18 100%);
+}
+
+.controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+    background: rgba(15, 36, 28, 0.65);
+    padding: 16px 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+}
+
+.toggle-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--text-cream);
+}
+
+/* Prilagođeni prekidač (Toggle Switch) */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 28px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: rgba(255, 255, 255, 0.15);
+    transition: 0.3s;
+    border-radius: 34px;
+    border: 1px solid var(--border-subtle);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: var(--text-cream);
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+input:checked+.slider {
+    background-color: var(--accent-gold);
+}
+
+input:checked+.slider:before {
+    transform: translateX(24px);
+    background-color: var(--bg-pine);
+}
+
+/* === 5. BOŽIĆNA ČESTITKA (Span 2x1) === */
+.card-greeting {
+    grid-column: span 2;
+    grid-row: span 1;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.12) 0%, rgba(22, 51, 40, 0.95) 100%);
+    border: 1px dashed rgba(212, 175, 55, 0.55);
+    justify-content: center;
+    text-align: center;
+}
+
+.card-greeting blockquote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--accent-gold-light);
+    margin: 10px 0 14px;
+    line-height: 1.5;
+}
+
+.card-greeting .signature {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent-gold);
+}
+
+/* === PODNOŽJE (FOOTER) === */
+.site-footer {
+    grid-area: footer;
+    background: rgba(15, 36, 28, 0.9);
+    border-top: 2px solid var(--accent-gold);
+    border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+}
+
+.footer-greeting {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--accent-gold);
+    margin-bottom: 6px;
+}
+
+.site-footer p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* === RESPONZIVNOST (Tablet i Mobitel) === */
+@media (max-width: 960px) {
+    .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card-hero,
+    .card-gifts,
+    .card-recipe,
+    .card-atmosphere,
+    .card-greeting {
+        grid-column: span 2;
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 680px) {
+    .page-grid {
+        padding: 14px;
+        gap: 16px;
+    }
+
+    .site-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 18px;
+    }
+
+    .logo-area {
+        justify-content: center;
+    }
+
+    .main-nav {
+        justify-content: center;
+    }
+
+    .bento-grid {
+        grid-template-columns: 1fr;
+        /* Jedan stupac na mobitelima */
+        gap: 16px;
+    }
+
+    .card-hero,
+    .card-gifts,
+    .card-recipe,
+    .card-atmosphere,
+    .card-greeting {
+        grid-column: span 1;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .card-hero h2 {
+        font-size: 1.8rem;
+    }
+
+    .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2x2 na uskim ekranima */
+    }
+
+    .time-number {
+        font-size: 1.8rem;
+    }
+}
+

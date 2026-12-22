@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Božićna Čarolija 2026.</title>
+    <!-- Učitavanje Google fontova za elegantan blagdanski izgled -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="AIstil.css">
+
+    
+</head>
+<body>
+
+    <!-- Canvas za animaciju padanja snijega -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Glavni CSS Grid kontejner stranice -->
+    <div class="page-grid">
+
+        <!-- ZAGLAVLJE (grid-area: header) -->
+        <header class="site-header">
+            <div class="logo-area">
+                <span class="logo-icon" aria-hidden="true">🎄</span>
+                <h1>Božićna Čarolija 2026.</h1>
+            </div>
+            <nav class="main-nav" aria-label="Glavna navigacija">
+                <a href="#odbrojavanje">Odbrojavanje</a>
+                <a href="#pokloni">Ideje za poklone</a>
+                <a href="#recepti">Recepti</a>
+                <a href="#glazba">Atmosfera</a>
+            </nav>
+        </header>
+
+        <!-- GLAVNI BENTO GRID SADRŽAJ (grid-area: main) -->
+        <main class="bento-grid">
+
+            <!-- 1. Hero / Odbrojavanje kartica (span 2x2) -->
+            <section id="odbrojavanje" class="card card-hero">
+                <span class="card-badge">✨ 25. prosinca 2026.</span>
+                <h2>Odbrojavanje do Božića</h2>
+                <p class="hero-subtitle">Pripremite lampice, topli čaj i osmijeh – najljepše doba godine nam je sve bliže.</p>
+                
+                <div id="countdown-container" class="countdown-grid" aria-live="polite">
+                    <div class="time-box">
+                        <span id="days" class="time-number">0</span>
+                        <span class="time-label">Dana</span>
+                    </div>
+                    <div class="time-box">
+                        <span id="hours" class="time-number">00</span>
+                        <span class="time-label">Sati</span>
+                    </div>
+                    <div class="time-box">
+                        <span id="minutes" class="time-number">00</span>
+                        <span class="time-label">Minuta</span>
+                    </div>
+                    <div class="time-box">
+                        <span id="seconds" class="time-number">00</span>
+                        <span class="time-label">Sekundi</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Kartica s idejama za poklone (span 2x1) -->
+            <section id="pokloni" class="card card-gifts">
+                <div>
+                    <span class="card-badge">🎁 Mini generator</span>
+                    <h2>Ideje za poklone</h2>
+                    <p>Ne znate što pokloniti najdražima? Kliknite na gumb i otkrijte inspiraciju.</p>
+                    <div id="gift-idea-box" class="gift-display">
+                        Ručno rađena mirisna svijeća s notom cimeta i naranče.
+                    </div>
+                </div>
+                <div>
+                    <button id="generate-gift-btn" class="btn" type="button">
+                        <span>🎲</span> Nova ideja za poklon
+                    </button>
+                </div>
+            </section>
+
+            <!-- 3. Kartica s božićnim receptom (span 2x1) -->
+            <section id="recepti" class="card card-recipe">
+                <div>
+                    <span class="card-badge">🍷 Blagdanski recept</span>
+                    <h2>Domaće kuhano vino</h2>
+                    <p>Tradicionalni mirisni napitak koji će zagrijati svaku zimsku večer u krugu obitelji.</p>
+                    <ul class="ingredients-list">
+                        <li>750 ml crnog vina</li>
+                        <li>100 ml vode</li>
+                        <li>2 žlice smeđeg šećera</li>
+                        <li>2 štapića cimeta</li>
+                        <li>5 klinčića</li>
+                        <li>1 bio naranča (kriške)</li>
+                    </ul>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--accent-gold-light);">
+                    <strong>Priprema:</strong> Lagano zagrijte vodu, šećer i začine, dodajte vino i naranču pa grijte 10 min bez vrenja.
+                </p>
+            </section>
+
+            <!-- 4. Kartica za blagdansku atmosferu i snijeg (span 2x1) -->
+            <section id="glazba" class="card card-atmosphere">
+                <div>
+                    <span class="card-badge">❄️ Atmosfera &amp; Glazba</span>
+                    <h2>Zimska čarolija na ekranu</h2>
+                    <p>Uključite ili isključite lagano padanje snježnih pahuljica za potpun blagdanski ugođaj dok pregledavate stranicu.</p>
+                </div>
+                <div class="controls-row">
+                    <label class="toggle-wrapper" for="snow-toggle">
+                        <span class="switch">
+                            <input type="checkbox" id="snow-toggle" checked>
+                            <span class="slider"></span>
+                        </span>
+                        <span id="snow-status-text">Snijeg: Uključen</span>
+                    </label>
+                    <span style="font-size: 0.85rem; color: var(--accent-gold);">♪ Tiho svira: Tiha noć</span>
+                </div>
+            </section>
+
+            <!-- 5. Kartica s božićnom čestitkom (span 2x1) -->
+            <section class="card card-greeting">
+                <span class="card-badge" style="align-self: center;">🕊️ Čestitka</span>
+                <blockquote>
+                    „Neka vam božićni blagdani donesu mir u srcu, toplinu u domu i puno radosnih trenutaka s onima koje volite.“
+                </blockquote>
+                <span class="signature">— S ljubavlju, Božić 2026.</span>
+            </section>
+
+        </main>
+
+        <!-- PODNOŽJE (grid-area: footer) -->
+        <footer class="site-footer">
+            <div class="footer-greeting">Sretan i blagoslovljen Božić!</div>
+            <p>&copy; 2026. Božićna Čarolija &bull; Izrađeno s ljubavlju pomoću CSS Grida</p>
+        </footer>
+
+    </div>
+
+    <script>
+        /* === 1. ODBROJAVANJE DO BOŽIĆA (25. prosinca 2026.) === */
+        const targetDate = new Date("December 25, 2026 00:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+            const container = document.getElementById("countdown-container");
+
+            if (distance <= 0) {
+                container.className = "";
+                container.innerHTML = `<div class="christmas-arrived">🎄 Sretan Božić! Čarolija je stigla! ✨</div>`;
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").textContent = days;
+            document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+            document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+            document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+        }
+
+        // Pokreni odmah i ažuriraj svake sekunde
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+
+        /* === 2. GENERATOR IDEJA ZA POKLONE === */
+        const giftIdeas = [
+            "Ručno rađena mirisna svijeća s notom cimeta i naranče.",
+            "Topla pletena deka od flisa za zimske filmske večeri.",
+            "Domaći božićni kolačići u ukrasnoj limenoj kutiji.",
+            "Personalizirana keramička šalica uz paket kvalitetnog čaja.",
+            "Knjiga omiljenog autora s osobnom posvetom.",
+            "Društvena igra za okupljanja s obitelji i prijateljima.",
+            "Set mirisnih kuglica za kupanje i ulja za opuštanje.",
+            "Mekani zimski šal i rukavice u toploj boji.",
+            "Uokvirena zajednička fotografija iz najljepšeg trenutka godine.",
+            "Domaći liker od oraha ili čokolade u ukrasnoj boci."
+        ];
+
+        const giftBtn = document.getElementById("generate-gift-btn");
+        const giftBox = document.getElementById("gift-idea-box");
+        let lastIndex = 0;
+
+        giftBtn.addEventListener("click", () => {
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * giftIdeas.length);
+            } while (randomIndex === lastIndex);
+            lastIndex = randomIndex;
+
+            // Blagi fade efekt pri promjeni teksta
+            giftBox.style.opacity = "0";
+            setTimeout(() => {
+                giftBox.textContent = giftIdeas[randomIndex];
+                giftBox.style.opacity = "1";
+            }, 200);
+        });
+
+
+        /* === 3. ANIMACIJA PADANJA SNIJEGA (HTML5 Canvas) === */
+        const canvas = document.getElementById("snow-canvas");
+        const ctx = canvas.getContext("2d");
+        const snowToggle = document.getElementById("snow-toggle");
+        const snowStatusText = document.getElementById("snow-status-text");
+
+        let isSnowing = true;
+        let snowflakes = [];
+        const flakeCount = 70;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function createSnowflakes() {
+            snowflakes = [];
+            for (let i = 0; i < flakeCount; i++) {
+                snowflakes.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 3 + 1.2,
+                    speedY: Math.random() * 1.2 + 0.5,
+                    speedX: Math.random() * 0.6 - 0.3,
+                    opacity: Math.random() * 0.6 + 0.25
+                });
+            }
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (isSnowing) {
+                for (let flake of snowflakes) {
+                    ctx.beginPath();
+                    ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(248, 245, 238, ${flake.opacity})`;
+                    ctx.fill();
+
+                    // Pomicanje pahuljice
+                    flake.y += flake.speedY;
+                    flake.x += flake.speedX + Math.sin(flake.y * 0.01) * 0.3;
+
+                    // Vraćanje na vrh ekrana kad pahuljica padne dolje
+                    if (flake.y > canvas.height) {
+                        flake.y = -5;
+                        flake.x = Math.random() * canvas.width;
+                    }
+                    if (flake.x > canvas.width) flake.x = 0;
+                    if (flake.x < 0) flake.x = canvas.width;
+                }
+            }
+
+            requestAnimationFrame(drawSnow);
+        }
+
+        // Prekidač za uključivanje / isključivanje snijega
+        snowToggle.addEventListener("change", (e) => {
+            isSnowing = e.target.checked;
+            canvas.style.opacity = isSnowing ? "1" : "0";
+            snowStatusText.textContent = isSnowing ? "Snijeg: Uključen" : "Snijeg: Isključen";
+        });
+
+        window.addEventListener("resize", () => {
+            resizeCanvas();
+            createSnowflakes();
+        });
+
+        // Pokretanje snijega nakon učitavanja stranice
+        window.onload = function () {
+            resizeCanvas();
+            createSnowflakes();
+            drawSnow();
+        };
+    </script>
+</body>
+</html>
