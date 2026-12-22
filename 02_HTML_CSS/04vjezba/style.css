@@ -1,0 +1,67 @@
+body{
+background-color: antiquewhite;
+    
+}
+.desno{
+    float:left;
+}
+.clear{
+    clear: both;
+}
+#izbornik{
+
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    
+}
+#izbornik >li{
+
+    border: 1px dashed red;
+    padding: 40px;
+    background-color: aliceblue;
+   
+}
+#izbornik > li >a{
+    text-decoration: none;
+    color: black;
+    font-family: sans-serif;
+    padding-bottom: 5px;
+}
+#izbornik > li > a:hover{
+    border-bottom:4px solid orange;
+        
+}
+/* AI primjer za float*/
+.slika {
+            float: left;
+            width: 150px;
+            height: 120px;
+            background-color: lightblue;
+            margin-right: 15px;
+            margin-bottom: 10px;
+            text-align: center;
+            line-height: 120px;
+        }
+
+        .tekst {
+            font-size: 18px;
+        }
+        /* AI primjer za flex*/
+        .okvir {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            background-color: lightgray;
+            padding: 20px;
+        }
+
+        .kutija {
+            background-color: steelblue;
+            color: white;
+            width: 120px;
+            height: 100px;
+            text-align: center;
+            line-height: 100px;
+        }
