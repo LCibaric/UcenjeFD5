@@ -13,6 +13,8 @@ background-color: antiquewhite;
     display: flex;
     list-style: none;
     gap: 20px;
+    justify-content: center;
+         
     
 }
 #izbornik >li{
@@ -20,6 +22,7 @@ background-color: antiquewhite;
     border: 1px dashed red;
     padding: 40px;
     background-color: aliceblue;
+    
    
 }
 #izbornik > li >a{
@@ -27,6 +30,7 @@ background-color: antiquewhite;
     color: black;
     font-family: sans-serif;
     padding-bottom: 5px;
+   
 }
 #izbornik > li > a:hover{
     border-bottom:4px solid orange;
@@ -65,3 +69,12 @@ background-color: antiquewhite;
             text-align: center;
             line-height: 100px;
         }
+
+.vertical-border {
+  
+   border-left: 2px solid #333; /*Thickness, style, and color  */
+  height: 100px;
+  width: 0px;
+  display: flex;
+   margin: 0 10px;
+} 
